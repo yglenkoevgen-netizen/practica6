@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менеджер Завдань</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f7ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007acc;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button.add {
+            background-color: #007acc;
+        }
+
+        button.complete {
+            background-color: #4CAF50;
+        }
+
+        button.remove {
+            background-color: #f44336;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        li span {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Менеджер Завдань</h1>
+        <div class="input-container">
+            <input type="text" id="taskInput" placeholder="Що потрібно зробити?">
+            <button class="add" onclick="addTask()">Додати</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            const taskInput = document.getElementById("taskInput");
+            const taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Будь ласка, введіть завдання!");
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            const taskSpan = document.createElement("span");
+            taskSpan.textContent = taskText;
+            li.appendChild(taskSpan);
+
+            const completeButton = document.createElement("button");
+            completeButton.textContent = "✅";
+            completeButton.classList.add("complete");
+            completeButton.onclick = function() {
+                taskSpan.style.textDecoration = "line-through";
+                completeButton.disabled = true;
+            };
+            li.appendChild(completeButton);
+
+            const removeButton = document.createElement("button");
+            removeButton.textContent = "🗑️";
+            removeButton.classList.add("remove");
+            removeButton.onclick = function() {
+                li.remove();
+            };
+            li.appendChild(removeButton);
+
+            document.getElementById("taskList").appendChild(li);
+            taskInput.value = "";
+        }
+    </script>
+</body>
+</html>
